@@ -60,6 +60,17 @@ document.addEventListener("DOMContentLoaded", () => {
       message.setAttribute("aria-live", type === "error" ? "assertive" : "polite");
       message.scrollIntoView({ behavior: "smooth", block: "center" });
     };
+    const returnUrl = new URL("apply.html", window.location.href);
+    returnUrl.searchParams.set("submitted", "1");
+    form.querySelector("#formReturnUrl").value = returnUrl.toString();
+
+    const currentUrl = new URL(window.location.href);
+    if (currentUrl.searchParams.get("submitted") === "1") {
+      showMessage("Thank you! Your application and receipt have been submitted successfully. The institute will contact you.", "success");
+      currentUrl.searchParams.delete("submitted");
+      window.history.replaceState(null, "", currentUrl);
+    }
+
     form.addEventListener("reset", () => {
       if (programme) {
         programme.innerHTML = '<option value="">Select duration first</option>';
@@ -68,9 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (receiptName) receiptName.textContent = "No file selected";
     });
 
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-
+    form.addEventListener("submit", event => {
       const files = Array.from(form.querySelectorAll('input[type="file"]'))
         .flatMap(input => Array.from(input.files || []));
       const total = files.reduce((sum, file) => sum + file.size, 0);
@@ -89,26 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       showMessage("Sending your application and receipt…", "pending");
       submitButton.disabled = true;
-
-      try {
-        const response = await fetch(form.action, {
-          method: form.method,
-          headers: { Accept: "application/json" },
-          body: new FormData(form)
-        });
-        const result = await response.json();
-
-        if (!response.ok || String(result.success).toLowerCase() !== "true") {
-          throw new Error(result.message || "The application could not be submitted.");
-        }
-
-        form.reset();
-        showMessage("Thank you! Your application and receipt have been submitted successfully. The institute will contact you.", "success");
-      } catch (error) {
-        showMessage("We could not submit your application. Please check your connection and try again, or contact the institute at 0300 3379667.", "error");
-      } finally {
-        submitButton.disabled = false;
-      }
     });
   }
 });

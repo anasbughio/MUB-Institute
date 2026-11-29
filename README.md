@@ -11,11 +11,11 @@ A responsive static website built with HTML, CSS and vanilla JavaScript.
 
 ## Important: connect the application form before publishing
 
-The form is configured to send applications to `tariqbughio86@gmail.com`.
+The form is currently configured to send applications to `anasbughio@gmail.com`.
 
 1. Deploy the website to Vercel.
-2. FormSubmit will send an activation/confirmation email to `tariqbughio86@gmail.com`. Open it and confirm the form before testing submissions.
-3. Submit a test application with a test receipt from the live website. The form uses FormSubmit's AJAX endpoint and displays the result on the application page instead of redirecting applicants to FormSubmit.
+2. FormSubmit will send an activation/confirmation email to `anasbughio@gmail.com`. Open it and confirm the form before testing submissions.
+3. Submit a test application with a test receipt from the live website. The form uses FormSubmit's standard multipart endpoint, which supports file attachments, and returns applicants to the application page with a thank-you message.
 
 FormSubmit documentation: https://formsubmit.co/documentation
 
