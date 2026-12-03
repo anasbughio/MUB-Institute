@@ -21,8 +21,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const programme = document.getElementById("programme");
   if (duration && programme) {
     const courses = {
-      "1 Year": ["Dispenser", "Emergency Medical Technician", "Laboratory Technician", "O.T. Technician", "Pediatric Technician", "N.C.U Technician", "Blood Transfusion Technician"],
-      "2 Years": ["Cardiac Technology", "Laboratory Technology", "Operation Theater Technology", "Health Technician (18 months)"]
+      "1 Year": [
+        "Diploma in Ultrasonography",
+        "Diploma in Laboratory Technology",
+        "Diploma in Blood Banking & Transfusion Medicine",
+        "Diploma in Nursing Assistant",
+        "Medical Imaging Technician",
+        "O.T. Technician"
+      ],
+      "2 Years": ["Pharmaceutical Technician"],
+      "6 Months": [
+        "Optometry / Ophthalmic Optician Techniques",
+        "Certificate in Phlebotomy"
+      ],
+      "3 Months": [
+        "Certificate in Ultrasonography",
+        "Health & Nutrition",
+        "Electrolysis & Laser Training",
+        "Aesthetic Technologist"
+      ]
     };
     duration.addEventListener("change", () => {
       programme.innerHTML = '<option value="">Select a programme</option>';
