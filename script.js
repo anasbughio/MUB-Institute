@@ -22,14 +22,27 @@ document.addEventListener("DOMContentLoaded", () => {
   if (duration && programme) {
     const courses = {
       "1 Year": [
+        "Dispenser",
+        "ECG Technician",
+        "Laboratory Technician",
+        "O.T. Technician",
+        "Pediatric Technician",
+        "X-Ray Technician",
+        "Blood Transfusion Technician",
+        "Ultrasound Technician",
         "Diploma in Ultrasonography",
         "Diploma in Laboratory Technology",
         "Diploma in Blood Banking & Transfusion Medicine",
         "Diploma in Nursing Assistant",
-        "Medical Imaging Technician",
-        "O.T. Technician"
+        "Medical Imaging Technician"
       ],
-      "2 Years": ["Pharmaceutical Technician"],
+      "2 Years": [
+        "Pharmaceutical Technician",
+        "Laboratory Technology",
+        "O.T. Technology",
+        "Cardiac Technology",
+        "Health Technician"
+      ],
       "6 Months": [
         "Optometry / Ophthalmic Optician Techniques",
         "Certificate in Phlebotomy"
@@ -113,8 +126,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      showMessage("Sending your application and receipt…", "pending");
+      showMessage("Uploading your application and receipt…", "pending");
       submitButton.disabled = true;
+      submitButton.textContent = "Submitting application…";
     });
   }
 });

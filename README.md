@@ -11,7 +11,7 @@ A responsive static website built with HTML, CSS and vanilla JavaScript.
 
 ## Important: connect the application form before publishing
 
-The form is configured to send applications to `anasbughio07@gmail.com` through FormSubmit.
+The form is configured to send applications to `anasbughio07@gmail.com` through FormSubmit. It submits as a multipart form to preserve receipt uploads, then returns students to the application page with a confirmation message.
 
 1. Run the local site through an HTTP development server (not by opening `apply.html` as a `file://` URL), or use the deployed Vercel site. Submit one test application with test information and a test receipt.
 2. Check `anasbughio07@gmail.com` (including spam) for FormSubmit's activation email and confirm the form.
